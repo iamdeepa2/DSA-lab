@@ -1,0 +1,359 @@
+====================================================
+  LINKED LIST PROGRAMS IN C
+  Name: Deepa Pandey, Roll No: 6
+====================================================
+
+----------------------------------------------------
+QNO 1 - Insert At Beginning
+----------------------------------------------------
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+struct Node *head = NULL; // Name: Deepa Pandey, roll no:6
+
+void insertAtBeginning(int value) {
+    struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
+    newNode->data = value;
+    newNode->next = head;
+    head = newNode;
+}
+
+void display() {  // Name: Deepa Pandey, roll no:6
+    struct Node *temp = head;
+
+    if (head == NULL) {
+        printf("List is empty\n");
+        return;
+    }
+
+    printf("Linked List: ");
+    while (temp != NULL) {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+
+int main() {
+    insertAtBeginning(10);
+    insertAtBeginning(20);
+    insertAtBeginning(30);
+
+    display();
+
+    return 0;
+}
+
+OUTPUT:
+Linked List: 30 -> 20 -> 10 -> NULL
+
+
+----------------------------------------------------
+QNO 2 - Insert At Position
+----------------------------------------------------
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node* next;
+};
+
+void insertAtPosition(struct Node** head, int data, int pos) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = data;
+    newNode->next = NULL;
+
+    if (pos == 1) {
+        newNode->next = *head;
+        *head = newNode;
+        return; // Name: Deepa Pandey, Roll No:6
+    }
+
+    struct Node* temp = *head;
+    int i;
+    for (i = 1; i < pos - 1 && temp != NULL; i++) {
+        temp = temp->next;
+    }
+
+    if (temp == NULL) {
+        printf("Position out of range\n");
+        free(newNode);
+        return;
+    }
+
+    newNode->next = temp->next;
+    temp->next = newNode;
+}
+
+void displayList(struct Node* head) {
+    struct Node* temp = head;
+    while (temp != NULL) {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+
+int main() {
+    struct Node* head = NULL;
+    insertAtPosition(&head, 10, 1);
+    insertAtPosition(&head, 20, 2);
+    insertAtPosition(&head, 15, 2);
+    insertAtPosition(&head, 5, 1);   // Name: Deepa Pandey, Roll No:6
+    insertAtPosition(&head, 25, 10);
+    printf("Linked List: ");
+    displayList(head);
+    return 0;
+}
+
+OUTPUT:
+Position out of range
+Linked List: 5 -> 10 -> 15 -> 20 -> NULL
+
+
+----------------------------------------------------
+QNO 3 - Insert At Last
+----------------------------------------------------
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+struct Node *head = NULL;
+
+void insertAtLast(int value) {
+    struct Node *newNode, *temp;
+    newNode = (struct Node *)malloc(sizeof(struct Node));
+    newNode->data = value;
+    newNode->next = NULL;
+
+    if (head == NULL) {
+        head = newNode; // Name: Deepa Pandey, Roll No:6
+        return;
+    }
+
+    temp = head;
+    while (temp->next != NULL) {
+        temp = temp->next;
+    }
+    temp->next = newNode;
+}
+
+void display() {
+    struct Node *temp = head;
+    if (head == NULL) {
+        printf("List is empty\n");
+    }
+    printf("Linked List: ");
+    while (temp != NULL) {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+
+int main() {
+    insertAtLast(10); // Name: Deepa Pandey, Roll No:6
+    insertAtLast(20);
+    insertAtLast(30);
+    display();
+    return 0;
+}
+
+OUTPUT:
+Linked List: 10 -> 20 -> 30 -> NULL
+
+
+----------------------------------------------------
+QNO 4 - Delete At Beginning
+----------------------------------------------------
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+struct Node *head = NULL;
+
+void deleteAtBeginning() {
+    struct Node *temp;
+    if (head == NULL) {
+        printf("List is empty. Deletion not possible.\n");
+        return;
+    }
+    temp = head;  // Name: Deepa Pandey, Roll No:6
+    head = head->next;
+    free(temp);
+}
+
+void display() {
+    struct Node *temp = head;
+    if (head == NULL) {
+        printf("List is empty\n");
+        return;
+    }
+    printf("Linked List: ");
+    while (temp != NULL) {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");  // Name: Deepa Pandey, Roll No:6
+}
+
+int main() {
+    struct Node *n1 = (struct Node *)malloc(sizeof(struct Node));
+    struct Node *n2 = (struct Node *)malloc(sizeof(struct Node));
+    n1->data = 10;
+    n1->next = n2;
+    n2->data = 20;
+    n2->next = NULL;
+    head = n1;
+    display();
+    deleteAtBeginning();
+    display();
+    return 0;
+}
+
+OUTPUT:
+Linked List: 10 -> 20 -> NULL
+Linked List: 20 -> NULL
+
+
+----------------------------------------------------
+QNO 5 - Delete At Last
+----------------------------------------------------
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+struct Node *head = NULL;
+
+void deleteAtLast() {
+    struct Node *temp, *prev;
+    if (head == NULL) {
+        printf("List is empty. Deletion not possible.\n");
+        return;
+    }
+
+    if (head->next == NULL) {
+        free(head);
+        head = NULL;
+        return;
+    } // Name: Deepa Pandey, Roll No:6
+
+    temp = head;
+    prev = NULL;
+    while (temp->next != NULL) {
+        prev = temp;
+        temp = temp->next;
+    }
+    prev->next = NULL;
+    free(temp);
+}
+
+void display() {
+    struct Node *temp = head;
+    if (head == NULL) {
+        printf("List is empty\n");
+        return;
+    }
+    printf("Linked List: ");
+    while (temp != NULL) {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+
+int main() {
+    struct Node *n1 = (struct Node *)malloc(sizeof(struct Node));
+    struct Node *n2 = (struct Node *)malloc(sizeof(struct Node));
+    struct Node *n3 = (struct Node *)malloc(sizeof(struct Node));
+    n1->data = 10;
+    n1->next = n2;
+    n2->data = 20;
+    n2->next = n3; // Name: Deepa Pandey, Roll No:6
+    n3->data = 30;
+    n3->next = NULL;
+    head = n1;
+    display();
+    deleteAtLast();
+    display();
+    return 0;
+}
+
+OUTPUT:
+Linked List: 10 -> 20 -> 30 -> NULL
+Linked List: 10 -> 20 -> NULL
+
+
+----------------------------------------------------
+QNO 6 - Display Linked List
+----------------------------------------------------
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+struct Node *head = NULL;
+
+void display() {
+    struct Node *temp;
+    if (head == NULL) {
+        printf("List is empty\n"); // Name: Deepa Pandey, Roll No:6
+        return;
+    }
+    temp = head;
+    printf("Linked List Elements: ");
+    while (temp != NULL) {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+
+int main() { // Name: Deepa Pandey, Roll No:6
+    struct Node *n1 = (struct Node *)malloc(sizeof(struct Node));
+    struct Node *n2 = (struct Node *)malloc(sizeof(struct Node));
+    struct Node *n3 = (struct Node *)malloc(sizeof(struct Node));
+    n1->data = 10;
+    n1->next = n2;
+    n2->data = 20;
+    n2->next = n3;
+    n3->data = 30;
+    n3->next = NULL;
+    head = n1;
+    display();
+    return 0;
+}
+
+OUTPUT:
+Linked List Elements: 10 -> 20 -> 30 -> NULL
+
+====================================================
+  END OF FILE
+====================================================
